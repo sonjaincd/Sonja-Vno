@@ -1,0 +1,41 @@
+
+<section class="read-more">
+{{ range where .Site.RegularPages.ByDate "Params.categories" .Params.categories }}
+        
+    {{ if gt $.Date.Unix .Date.Unix }}
+        
+        {{ $.Scratch.Set "prev_link" .Permalink }}
+        {{ $.Scratch.Set "prev_title" .Title }}
+        {{ $.Scratch.Set "prev_date" (.Date.Format "2006-01-02") }}
+    {{ end }}
+{{ end }}
+
+{{ range where .Site.RegularPages.ByDate.Reverse "Params.categories" .Params.categories }}
+    
+    {{ if lt $.Date.Unix .Date.Unix }}
+        {{ $.Scratch.Set "next_link" .Permalink }}
+        {{ $.Scratch.Set "next_title" .Title }}
+        {{ $.Scratch.Set "next_date" (.Date.Format "2006-01-02") }}
+    {{ end }}
+{{ end }}
+
+
+{{ if $.Scratch.Get "next_link" }}
+<p style="font-size:16px; color:#888888">
+<span> Next:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="{{ $.Scratch.Get "next_link" }}" style="font-size:16px; color:#888888">{{ $.Scratch.Get "next_title" }}</a>
+<span style="font-size:10px; color:#cccccc">&nbsp;&nbsp;({{ $.Scratch.Get "next_date" }})</span>
+</p>
+{{ end }}
+
+{{ if $.Scratch.Get "prev_link" }}
+<p style="font-size:16px; color:#888888">
+<span> Prev:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="{{ $.Scratch.Get "prev_link" }}" style="font-size:16px; color:#888888">{{ $.Scratch.Get "prev_title" }}</a>
+<span style="font-size:10px; color:#cccccc">&nbsp;&nbsp;({{ $.Scratch.Get "prev_date" }})</span>
+</p>
+{{ end }}
+
+
+ </section>
+ 

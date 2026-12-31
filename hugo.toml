@@ -1,0 +1,36 @@
+baseURL = 'https://example.org/'
+title = '远山来信'
+defaultContentLanguage = 'zh-cn'
+[taxonomies]
+tag = 'tags'
+myseries = 'myseries'
+books = 'books'
+[params]
+author = '你的名字'
+subtitle = 'Letters from afar'
+welcomeMessage = '且坐一会儿。'
+coverColor = 'slash'
+avatar = ''
+[params.cover]
+coverlib = 'gugong-painting'
+[params.blogButton]
+title = "There's nothing here."
+description = '打开文章目录'
+[params.comments]
+enabled = false
+repo = ''
+repoid = ''
+category = 'Announcements'
+categoryid = ''
+[[menus.main]]
+name='Music'
+url='/music/'
+weight=1
+[[menus.main]]
+name='Readings'
+url='/readings/'
+weight=2
+[[menus.main]]
+name='ToolBox'
+url='/toolbox/'
+weight=3

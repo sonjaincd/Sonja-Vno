@@ -1,0 +1,27 @@
+{{ define "main" }}
+<article class="post-container post-container--single" itemscope itemtype="http://schema.org/BlogPosting">
+    <header class="post-header">
+        <div class="post-meta">
+            <time datetime="{{ .Date.Format " 2006-01-02 15:04:05 -0700 " }}" itemprop="datePublished" class="post-meta__date date">{{ .Date.Format "2006-01-02" }}</time>
+            <span class="post-list__meta--tags tags"><a href="{{ .CurrentSection.RelPermalink }}">{{ .Params.categories }}</a> | </span>
+            {{ with .Params.tags }} <span class="post-meta__tags tags"> {{ range . }}  • <a href="{{ site.Home.RelPermalink }}tags/{{ . | urlize }}">{{ . }}</a> {{ end }} </span> {{ end }}
+        </div>
+       
+        {{ partial "uptitle.html" . }}
+        <h1 class="post-title">{{ .Title }}</h1>
+        <hr>
+        
+        <hr>
+    </header>
+    <section class="post">
+        {{ .Content }}
+        <p>&nbsp;</p>
+        {{ partial "reference.html" . }}
+    </section>
+    
+</article>
+
+{{ partial "read-more.html" . }}
+<hr class="post-list__divider" style="width:100%" />
+{{ partial "comments.html" . }}
+{{ end }}

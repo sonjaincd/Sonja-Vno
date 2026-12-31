@@ -1,0 +1,32 @@
+{{ define "main" }}
+
+    {{ partial "listheader.html" . }}
+
+<div class="main-post-list" style="margin-top:40px">
+    <ol class="post-list">
+        {{ range .Paginator.Pages }}
+        <li>
+            {{ if .Params.thumb }}
+            <div style="width:130px;float:left;border:none; padding:10px;flex-direction: row;">
+                <img  src="{{ strings.TrimPrefix "/" .Params.thumb | relURL }}" style="width:100px;height:100px;object-fit:cover; 
+                {{ if .Params.myseries }} border-radius:50%; {{ end }}">
+            </div>
+            {{ end }}    
+           <div  style="width:70%;display:inline">
+            <h2 class="post-list__post-title post-title"><a href="{{ .RelPermalink }}" title="To {{ .RelPermalink }}">{{ .Title }}</a></h2>
+            <p class="excerpt">{{ .Summary | truncate 250 }}</p>
+            <div class="post-list__meta">
+                <time datetime="{{ .Date.Format " 2006-01-02 15:04:05 -0700 " }}" class="post-list__meta--date date">{{ .Date.Format "2006-01-02" }}</time>
+                {{ with .Params.tags }} <span class="post-list__meta--tags tags"> {{ range . }}  • <a href="{{ site.Home.RelPermalink }}tags/{{ . | urlize }}">{{ . }}</a> {{ end }} </span> {{ end }}
+                {{if .Params.myseries }} <span class="post-list__meta--tags tags"> | <a href="{{ site.Home.RelPermalink }}myseries/{{ .Params.myseries | urlize }}">{{ .Params.myseries }}</a></span>{{ end }}
+                {{if .Params.books }} <span class="post-list__meta--tags tags"> |&nbsp;&nbsp;<a href="{{ site.Home.RelPermalink }}books/{{ .Params.books | urlize }}">{{ .Params.books }}</a></span>{{ end }}
+            </div>
+           </div>
+            
+           <hr class="post-list__divider" /> 
+        </li>
+        {{ end }}
+    </ol>
+    {{ partial "pagination.html" . }}
+</div>
+{{ end }}

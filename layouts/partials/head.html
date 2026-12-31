@@ -1,0 +1,19 @@
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+{{ $css := resources.Get "theme.css" | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<style>
+#sonja_bg{background:linear-gradient(140deg,#829b93,#323b49);background-size:cover;background-position:right center}
+#sonja_bg{transition:width .4s ease}
+.monogram{display:inline-block;width:76px;line-height:76px;border:2px solid white;border-radius:50%;font:36px/76px serif}
+@media(prefers-reduced-motion:reduce){#sonja_bg{transition:none!important}}
+@media(max-width:960px){
+ #sonja_listheader{position:relative!important;display:none}
+ .main-post-list{margin-top:0!important}
+ .navigation-wrapper.visible{z-index:1000}
+ .btn-mobile-menu__icon{font-style:normal}
+}
+</style>
+</head>

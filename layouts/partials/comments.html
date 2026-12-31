@@ -1,0 +1,18 @@
+{{ if site.Params.comments.enabled }}
+<script src="https://giscus.app/client.js"
+        data-repo="{{ site.Params.comments.repo }}"
+        data-repo-id="{{ site.Params.comments.repoid }}"
+        data-category="{{ site.Params.comments.category }}"
+        data-category-id="{{ site.Params.comments.categoryid }}"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="0"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="light"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+{{ end }}

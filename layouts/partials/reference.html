@@ -1,0 +1,16 @@
+{{ with .Params.reference }}
+ 
+<p>
+    <span style="font-size:16px; color:#888888">[参考]</span>
+</p>
+{{ range . }} <p> <a href=" {{ . }} " target="_blank" style="font-size:16px; color:#888888"> {{ . }} </a><br/></p>{{ end }}    
+{{ end }}  
+
+{{ if .Params.orname }}
+<p>
+    <span style="font-size:16px; color:#888888">[来源]</span>
+</p>
+
+<p>{{ if .Params.orurl }}<a href="{{ .Params.orurl}}"  target="_blank" style="font-size:16px; color:#888888">{{ end }} {{ .Params.orname}} </a><br/></p>
+
+{{ end }}

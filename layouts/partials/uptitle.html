@@ -1,0 +1,15 @@
+
+<h4 style="padding-top:40px;padding-left: 10px">
+{{ if .Params.myseries }}
+<a href="{{ site.Home.RelPermalink }}myseries/{{ .Params.myseries | urlize }}">
+    {{ .Params.myseries }}
+</a>
+{{ end }}
+{{ if .Params.books }}
+<a href="{{ site.Home.RelPermalink }}books/{{ .Params.books | urlize }}">
+    {{ .Params.books }}
+</a>
+{{ end }}
+</h4>
+<hr />
+

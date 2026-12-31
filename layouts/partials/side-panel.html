@@ -1,0 +1,47 @@
+<header id="sonja_bg" class=" {{ if .IsHome }} panel-cover {{ else }} panel-cover panel-cover--collapsed {{ end }}" data-home="{{ site.Home.RelPermalink }}" data-library="{{ site.Params.cover.coverlib }}">
+
+    <div class="panel-main">
+  
+      <div class="panel-main__inner panel-inverted">
+      <div class="panel-main__content">
+  
+          <a href="{{ site.Home.RelPermalink }}#blog" title="Homepage of {{ .Site.Title }} " class="blog-button">{{ with site.Params.avatar }}<img src="{{ strings.TrimPrefix "/" . | relURL }}" width="80" class="panel-cover__logo logo" alt="">{{ else }}<span class="monogram">{{ substr site.Title 0 1 }}</span>{{ end }}</a>
+          <h1 class="panel-cover__title panel-title"><a href="{{ site.Home.RelPermalink }}" title="Homepage of {{ .Site.Title }}" class="blog-button">{{ .Site.Title }}</a></h1>
+          {{ if (.Site.Params.subTitle) }}
+          <span class="panel-cover__subtitle panel-subtitle">{{ .Site.Params.subTitle }}</span>
+          {{end}}
+          <hr class="panel-cover__divider" />
+          <p class="panel-cover__description">{{ .Site.Params.description }}</p>
+          <hr class="panel-cover__divider panel-cover__divider--secondary" />
+          
+          {{if ( .Site.Params.welcomeMessage)}}
+          <p class="panel-cover__description">{{ .Site.Params.welcomeMessage }}</p>
+          {{end}}
+          
+          <div class="navigation-wrapper">
+            <div>
+              <nav class="cover-navigation cover-navigation--primary">
+                <ul class="navigation">
+                  <li class="navigation__item"><a href="{{ site.Home.RelPermalink }}#blog" title="{{ .Site.Params.blogButton.description }}" class="blog-button">{{ .Site.Params.blogButton.Title }}</a></li>
+                  
+                </ul>
+              </nav>
+            </div>
+            <p style="font-size:12px; color:#444444;margin-top:12px">
+              <span style="color:#eeeeee">|</span>
+            {{ range .Site.Menus.main }}                   
+                  <a href="{{ .URL }}" title="{{ .Name }}">{{ .Name }}</a>&nbsp;<span style="color:#eeeeee">|</span>
+            {{ end }}
+            </p>
+          </div>
+          
+        </div>
+        
+      </div>
+           
+    </div>
+     
+    <div id="sonja_slash" class="panel-cover--overlay cover-{{ .Site.Params.coverColor }}"  style="display:flex;flex-direction:column-reverse">
+      {{ partial "panelfooter.html" . }}
+    </div>
+    </header>
